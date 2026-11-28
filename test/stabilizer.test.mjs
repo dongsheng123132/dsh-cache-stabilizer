@@ -35,6 +35,14 @@ test('canonicalizes schema object keys while preserving array order', () => {
   })
 })
 
+test('tolerates an assembly with no tools field (DSH 0.2.3 and later)', () => {
+  const original = assembly('C:/one')
+  delete original.tools
+  const result = stabilizeAssembly(original)
+  assert.equal(result.tools, undefined)
+  assert.deepEqual(result.sections, stabilizeAssembly(assembly('D:/two')).sections)
+})
+
 test('reports disjoint provider hit and miss token evidence', () => {
   const events = [
     { type: 'assistant/message', data: { usage: { inputTokens: 100, cacheReadTokens: 300, cacheWriteTokens: 20 } } },
